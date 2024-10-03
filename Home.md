@@ -24,7 +24,12 @@ flowchart TD
     P[Click: LEAVE button]
     Q{Confirm}
 
-    Y[Click: OPEN button]
+    R[Click: OPEN button]
+    S[Check: current game state]
+    T{Uncommited actions?}
+    U{Confirm lose progress}
+
+
     Z([Visit Game view])
 
     A --> B
@@ -63,9 +68,13 @@ flowchart TD
     Q -->|Yes| B
     Q -->|No| M
 
-    L --> Y
-    M --> Y
-    Y ---> Z
-
-
+    L --> R
+    M --> R
+    subgraph OPEN
+    R --> S --> T
+    T --> |Yes| U
+    end
+    T --> |No| Z
+    U --> |No| K
+    U --> |Yes| Z
 ```
